@@ -18,6 +18,27 @@
   const submitSpinner = submitBtn.querySelector('.spinner-border');
   const toastEl = document.getElementById('loginToast');
   const loginToast = toastEl && window.bootstrap ? new bootstrap.Toast(toastEl) : null;
+  const errorBox = document.getElementById('loginError');
+
+  /* Estado de carga del botón */
+  const setLoading = (loading) => {
+    submitBtn.disabled = loading;
+    submitLabel.textContent = loading ? 'Verificando…' : 'Iniciar sesión';
+    submitSpinner.classList.toggle('d-none', !loading);
+    submitIcon.classList.toggle('d-none', loading);
+  };
+
+  /* Error de autenticación (credenciales incorrectas, sin conexión, etc.) */
+  const showError = (message) => {
+    if (!errorBox) return;
+    errorBox.querySelector('span').textContent = message || 'No fue posible iniciar sesión. Intente nuevamente.';
+    errorBox.classList.remove('d-none');
+    setLoading(false);
+  };
+
+  const hideError = () => {
+    if (errorBox) errorBox.classList.add('d-none');
+  };
 
   /* Mostrar / ocultar contraseña */
   if (toggle && password) {
@@ -46,19 +67,12 @@
   /* Limpiar error al corregir */
   form.querySelectorAll('.form-control').forEach((input) => {
     input.addEventListener('input', () => {
+      hideError();
       if (input.classList.contains('is-invalid') && input.checkValidity()) {
         input.classList.remove('is-invalid');
       }
     });
   });
-
-  /* Estado de carga del botón */
-  const setLoading = (loading) => {
-    submitBtn.disabled = loading;
-    submitLabel.textContent = loading ? 'Verificando…' : 'Iniciar sesión';
-    submitSpinner.classList.toggle('d-none', !loading);
-    submitIcon.classList.toggle('d-none', loading);
-  };
 
   /* Envío */
   form.addEventListener('submit', (event) => {
@@ -74,6 +88,7 @@
     }
 
     fields.forEach((input) => input.classList.remove('is-invalid'));
+    hideError();
     setLoading(true);
 
     /* ------------------------------------------------------------------

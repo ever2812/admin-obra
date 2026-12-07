@@ -48,7 +48,7 @@
                 </svg>
               </span>
               <span class="brand__text">
-                <span class="brand__name">CIMBRA</span>
+                <span class="brand__name">ADMIN-OBRA</span>
                 <span class="brand__tag">Control de resguardos</span>
               </span>
             </a>
@@ -56,7 +56,7 @@
 
           <div class="brand__copy reveal">
             <p class="eyebrow"><span aria-hidden="true"></span>Administración de obra</p>
-            <h1 class="brand__title">Cada cimbra,<br><em>en su lugar.</em></h1>
+            <h1 class="brand__title">Cada cosa,<br><em>en su lugar.</em></h1>
             <p class="brand__lead">
               Controle el ingreso, la salida y el resguardo de cimbras metálicas y accesorios.
               Inventario exacto, trazabilidad por movimiento y reportes listos para su obra.
@@ -69,10 +69,10 @@
               <li><i class="bi bi-shield-check" aria-hidden="true"></i><span>Resguardos</span></li>
               <li><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span>Reportes</span></li>
             </ul>
-            <p class="brand__secure">
+            <!-- <p class="brand__secure">
               <i class="bi bi-lock" aria-hidden="true"></i>
               Conexión cifrada · Acceso exclusivo para personal autorizado
-            </p>
+            </p> -->
             <p class="brand__legal">© 2026 CIMBRA · Sistema interno de administración de obra</p>
           </div>
 
@@ -126,20 +126,29 @@
       <!-- ============ Panel de acceso ============ -->
       <section class="col-12 col-lg-6 form-panel">
 
-
+        <div class="form-panel__top d-none d-sm-flex">
+          <span class="status">
+            <span class="status__dot" aria-hidden="true"></span>
+            Sistema operativo
+          </span>
+          <a class="link-quiet" href="mailto:soporte@constructora.com?subject=Soporte%20CIMBRA">
+            <i class="bi bi-question-circle" aria-hidden="true"></i>
+            Soporte de obra
+          </a>
+        </div>
 
         <div class="form-panel__body">
           <div class="login-card reveal-2">
 
             <!-- Marca en móvil -->
-            <a class="brand brand--mobile d-lg-none" href="login.php" aria-label="CIMBRA, ir al inicio de sesión">
+            <a class="brand brand--mobile d-lg-none" href="" aria-label="CIMBRA, ir al inicio de sesión">
               <span class="brand__mark" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none">
                   <path d="M4.5 6.5h15M4.5 12h15M4.5 17.5h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
               </span>
               <span class="brand__text">
-                <span class="brand__name">CIMBRA</span>
+                <span class="brand__name">ADMIN-OBRA</span>
                 <span class="brand__tag">Control de resguardos</span>
               </span>
             </a>
@@ -151,6 +160,11 @@
             <form id="loginForm" class="mt-4" action="#" method="post" novalidate>
               <!-- Integre su token CSRF:
                    <input type="hidden" name="_token" value="TOKEN_CSRF"> -->
+
+              <div id="loginError" class="login-error d-none" role="alert" aria-live="assertive">
+                <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+                <span></span>
+              </div>
 
               <div class="mb-3">
                 <label class="form-label" for="usuario">Usuario o correo corporativo</label>
@@ -206,6 +220,10 @@
           </div>
         </div>
 
+        <footer class="form-panel__footer">
+          <span>© 2026 CIMBRA · Uso interno</span>
+          <span>Acceso restringido al personal autorizado de obra</span>
+        </footer>
 
       </section>
 
