@@ -1,3 +1,4 @@
 # Archivos subidos por los usuarios
 /uploads/evidencias/*
 !/uploads/evidencias/.htaccess
+/api/config/db.php

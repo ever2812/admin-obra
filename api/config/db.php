@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Conexión PDO compartida por los endpoints de api/.
  * Valores por defecto de XAMPP; puede sobrescribirlos con variables de entorno
