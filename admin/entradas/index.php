@@ -36,7 +36,13 @@
 
   <div class="admin-shell">
 
-    <?php include '../nav/nav.php'; ?>
+    <?php
+        $clase_dashboard='nav-item';
+        $clase_entrada ='nav-item is-active';
+        $clase_inventario='nav-item';
+        $clase_resguardo='nav-item';
+        include '../nav/nav.php'; 
+    ?>
 
     <!-- ============ Contenido ============ -->
     <div class="main">

@@ -21,10 +21,10 @@
 
         <nav class="nav-group">
           <p class="nav-group__label">General</p>
-          <a class="nav-item is-active" href="../dashboard/" aria-current="page"><i class="bi bi-grid-1x2" aria-hidden="true"></i>Resumen</a>
-          <a class="nav-item" href="../entradas/"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>Entradas<span class="nav-item__count">8</span></a>
-          <a class="nav-item" href="../inventario/"><i class="bi bi-box-seam" aria-hidden="true"></i>Inventario</a>
-          <a class="nav-item" href="../resguardos/"><i class="bi bi-shield-check" aria-hidden="true"></i>Resguardos<span class="nav-item__count nav-item__count--warn">3</span></a>
+          <a class="<?php echo $clase_dashboard; ?>" href="../dashboard/" aria-current="page"><i class="bi bi-grid-1x2" aria-hidden="true"></i>Resumen</a>
+          <a class="<?php echo $clase_entrada; ?>" href="../entradas/"><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>Entradas<span class="nav-item__count">8</span></a>
+          <a class="<?php echo $clase_inventario; ?>" href="../inventario/"><i class="bi bi-box-seam" aria-hidden="true"></i>Inventario</a>
+          <a class="<?php echo $clase_resguardo; ?>" href="../resguardos/"><i class="bi bi-shield-check" aria-hidden="true"></i>Resguardos<span class="nav-item__count nav-item__count--warn">3</span></a>
         </nav>
 
         <nav class="nav-group">
