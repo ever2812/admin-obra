@@ -36,11 +36,13 @@
   <div class="admin-shell">
 
     <?php
+
         $clase_dashboard='nav-item';
         $clase_entrada ='nav-item is-active';
         $clase_inventario='nav-item';
         $clase_resguardo='nav-item';
-        include '../nav/nav.php'; 
+        include '../nav/nav.php';
+        
     ?>
 
     <!-- ============ Contenido ============ -->
@@ -80,7 +82,7 @@
           </div>
           <div class="page-head__actions">
             <button class="btn btn-quiet" type="button"><i class="bi bi-download" aria-hidden="true"></i>Exportar</button>
-            <button class="btn btn-ink" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i>Registrar entrada</button>
+            <button class="btn btn-ink" type="button" data-bs-toggle="modal" data-bs-target="#modalEntrada"><i class="bi bi-plus-lg" aria-hidden="true"></i>Registrar entrada</button>
           </div>
         </section>
 
@@ -167,6 +169,8 @@
     </div>
   </div>
 
+  <?php include __DIR__ . '/modal-entrada.php'; ?>
+
   <!-- Tooltip compartido de las gráficas -->
   <div class="chart-tip" id="chartTip" role="tooltip" hidden>
     <span class="chart-tip__title"></span>
@@ -175,6 +179,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
-  <script src="../assets/js/admin.js" defer></script>
+  <script src="../../assets/js/admin.js" defer></script>
+  <script src="../../assets/js/entradas.js" defer></script>
 </body>
 </html>

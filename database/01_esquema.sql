@@ -17,6 +17,13 @@ CREATE TABLE unidades_medida (
   UNIQUE KEY uq_unidades_clave (clave)
 ) ENGINE=InnoDB;
 
+CREATE TABLE medidas (
+  id     INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombre VARCHAR(60)  NOT NULL COMMENT '2.44M*2.44M, 3/4", ESTANDAR',
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_medidas_nombre (nombre)
+) ENGINE=InnoDB;
+
 -- Tipo de material: la columna DESCRIPCION del Excel
 CREATE TABLE materiales (
   id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -57,7 +64,7 @@ CREATE TABLE entradas (
   material_id          INT UNSIGNED  NOT NULL,
   cantidad             DECIMAL(10,2) NOT NULL,
   unidad_id            INT UNSIGNED  NOT NULL,
-  medida               VARCHAR(60)   NOT NULL COMMENT 'Texto libre: 2.44M*2.44M, 3/4", ESTANDAR',
+  medida_id            INT UNSIGNED  NOT NULL,
   codigo               VARCHAR(50)   NULL,
   marca_id             INT UNSIGNED  NOT NULL,
   sistema_id           INT UNSIGNED  NULL COMMENT 'NULL = no aplica',
@@ -72,6 +79,7 @@ CREATE TABLE entradas (
   CONSTRAINT ck_entradas_cantidad CHECK (cantidad > 0),
   CONSTRAINT fk_entradas_material    FOREIGN KEY (material_id)    REFERENCES materiales (id),
   CONSTRAINT fk_entradas_unidad      FOREIGN KEY (unidad_id)      REFERENCES unidades_medida (id),
+  CONSTRAINT fk_entradas_medida      FOREIGN KEY (medida_id)      REFERENCES medidas (id),
   CONSTRAINT fk_entradas_marca       FOREIGN KEY (marca_id)       REFERENCES marcas (id),
   -- Impide combinar un sistema con una marca que no es la suya
   CONSTRAINT fk_entradas_sistema     FOREIGN KEY (sistema_id, marca_id) REFERENCES sistemas (id, marca_id),
@@ -81,12 +89,13 @@ CREATE TABLE entradas (
 -- ---------- Consulta lista para mostrar en pantalla ----------
 
 CREATE VIEW v_entradas AS
-SELECT e.id, e.cantidad, u.clave AS unidad, e.medida, m.descripcion, e.codigo,
+SELECT e.id, e.cantidad, u.clave AS unidad, me.nombre AS medida, m.descripcion, e.codigo,
        ma.nombre AS marca, s.nombre AS sistema, e.fecha_recepcion,
        e.evidencia_imagen, e.evidencia_referencia, r.nombre AS responsable
 FROM entradas e
 JOIN materiales      m  ON m.id  = e.material_id
 JOIN unidades_medida u  ON u.id  = e.unidad_id
+JOIN medidas         me ON me.id = e.medida_id
 JOIN marcas          ma ON ma.id = e.marca_id
 LEFT JOIN sistemas   s  ON s.id  = e.sistema_id
 JOIN responsables    r  ON r.id  = e.responsable_id;
