@@ -33,7 +33,6 @@
   <link href="../../assets/css/admin.css" rel="stylesheet">
 </head>
 <body class="admin-page">
-
   <div class="admin-shell">
 
     <?php
